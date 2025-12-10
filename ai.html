@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Playbook — Broadway Musicals (2015–2025)</title>
+  <style>
+    /* Playbook-style single-file page (all CSS included) */
+    :root{
+      --playbook-yellow:#FFD54A; /* iconic yellow header */
+      --bg:#f2f2f2; /* light grey background */
+      --card:#ffffff;
+      --accent:#c62828; /* deep red for musical names */
+      --shadow: 0 6px 18px rgba(24,24,24,0.08);
+      --radius:14px;
+      --maxwidth:1100px;
+      --serif: Georgia, 'Times New Roman', Times, serif;
+      --sans: 'Helvetica Neue', Arial, sans-serif;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:var(--serif);
+      background:var(--bg);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    header{
+      background:linear-gradient(180deg,var(--playbook-yellow), #FFD24A 70%);
+      padding:28px 20px;
+      box-shadow: var(--shadow);
+    }
+    .container{
+      max-width:var(--maxwidth);
+      margin:24px auto;
+      padding:20px;
+    }
+
+    .mast{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .logo{
+      width:86px;
+      height:86px;
+      border-radius:10px;
+      background:rgba(0,0,0,0.06);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:var(--shadow);
+      font-weight:700;
+      font-family:var(--sans);
+      font-size:18px;
+      color:#222;
+    }
+    h1{
+      margin:0;
+      font-size:32px;
+      letter-spacing:1px;
+      font-family:var(--serif);
+    }
+    p.lead{
+      margin:6px 0 0 0;
+      color:#333;
+      font-size:14px;
+      font-family:var(--sans);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+      gap:18px;
+      margin-top:18px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:14px;
+      box-shadow:var(--shadow);
+      transition:transform .18s ease, box-shadow .18s ease;
+      cursor:pointer;
+      display:flex;
+      flex-direction:column;
+      min-height:360px;
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(24,24,24,0.12)}
+
+    .poster{
+      width:100%;
+      height:220px;
+      border-radius:8px;
+      object-fit:cover;
+      background:linear-gradient(180deg,#eee,#ddd);
+      box-shadow:inset 0 -6px 18px rgba(0,0,0,0.03);
+    }
+    .title{
+      margin:12px 0 6px 0;
+      font-size:18px;
+      color:var(--accent);
+      font-weight:700;
+      text-decoration:underline;
+      font-family:var(--serif);
+    }
+    .meta{
+      color:#666;
+      font-size:13px;
+      margin-bottom:8px;
+    }
+    .summary{
+      color:#333;
+      font-size:14px;
+      line-height:1.45;
+      flex:1;
+    }
+    footer{
+      margin-top:28px;
+      padding:18px;
+      background:transparent;
+      text-align:center;
+      color:#555;
+      font-family:var(--sans);
+    }
+
+    /* modal */
+    .modal-backdrop{
+      position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:28px;z-index:40;
+      backdrop-filter: blur(4px);
+    }
+    .modal{
+      width:min(880px,96%);
+      background:var(--card);
+      border-radius:12px;
+      box-shadow:0 30px 80px rgba(8,8,8,0.25);
+      padding:22px;max-height:86vh;overflow:auto;
+    }
+    .modal h2{margin:0 0 6px 0;font-family:var(--serif)}
+    .close{
+      position:absolute;right:26px;top:18px;font-size:18px;background:transparent;border:0;cursor:pointer;
+    }
+
+    /* top 10 list at bottom */
+    .top10{
+      margin-top:18px;\      display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px
+    }
+    .mini{
+      background:var(--card);padding:12px;border-radius:10px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;
+    }
+    .mini img{width:64px;height:64px;object-fit:cover;border-radius:6px}
+    .mini .name{color:var(--accent);font-weight:700}
+
+    /* accessibility & small screens */
+    @media (max-width:520px){
+      h1{font-size:24px}
+      .mast{flex-direction:column;align-items:flex-start}
+    }
+
+    /* small helpful footer link style */
+    a.credits{color:#444;text-decoration:none;border-bottom:1px dashed rgba(0,0,0,0.06);}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container mast">
+      <div class="logo">PLAY<br/>BOOK</div>
+      <div>
+        <h1>Playbook: Broadway Musicals (2015–2025)</h1>
+        <p class="lead">A friendly, playbook-style single page about modern Broadway favorites. Click any musical for a summary.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <section>
+      <h3 style="margin:0 0 8px 0;font-family:var(--sans);">Recent standout musicals</h3>
+      <div class="grid" id="showGrid">
+
+        <!-- Each .card represents a musical. Replace data-src attributes with real image URLs you want to use. -->
+
+        <article class="card" data-key="hamilton" onclick="openModal('hamilton')">
+          <img class="poster" data-src="" alt="Hamilton poster" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23eeeeee'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia' font-size='28' fill='%23999'>HAMILTON poster (replace)</text></svg>">
+          <div class="title">Hamilton</div>
+          <div class="meta">Book/music/lyrics: Lin-Manuel Miranda • Broadway 2015</div>
+          <div class="summary">A genre-bending, hip-hop influenced retelling of Alexander Hamilton's life; widely acclaimed and culturally influential.</div>
+        </article>
+
+        <article class="card" data-key="deh" onclick="openModal('deh')">
+          <img class="poster" data-src="" alt="Dear Evan Hansen poster" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23eeeeee'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia' font-size='22' fill='%23999'>DEAR EVAN HANSEN poster (replace)</text></svg>">
+          <div class="title">Dear Evan Hansen</div>
+          <div class="meta">Music: Pasek & Paul • Broadway 2016</div>
+          <div class="summary">A contemporary, emotional story about anxiety, connection, and the ripple effects of a lie — known for its intimate, heart-first storytelling.</div>
+        </article>
+
+        <article class="card" data-key="hadestown" onclick="openModal('hadestown')">
+          <img class="poster" data-src="" alt="Hadestown poster" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23eeeeee'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia' font-size='22' fill='%23999'>HADESTOWN poster (replace)</text></svg>">
+          <div class="title">Hadestown</div>
+          <div class="meta">Music & lyrics: Anaïs Mitchell • Broadway 2019</div>
+          <div class="summary">An inventive reworking of the Orpheus and Eurydice myth with a rootsy, jazz-inflected score and a striking, underworld aesthetic.</div>
+        </article>
+
+        <article class="card" data-key="band" onclick="openModal('band')">
+          <img class="poster" data-src="" alt="The Band's Visit poster" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23eeeeee'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia' font-size='20' fill='%23999'>THE BAND\'S VISIT poster (replace)</text></svg>">
+          <div class="title">The Band's Visit</div>
+          <div class="meta">Book/music: Itamar Moses/David Yazbek • Broadway 2017</div>
+          <div class="summary">A quietly radiant musical about human connection and the small, meaningful moments that cross cultural divides.</div>
+        </article>
+
+        <article class="card" data-key="come" onclick="openModal('come')">
+          <img class="poster" data-src="" alt="Come From Away poster" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23eeeeee'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia' font-size='20' fill='%23999'>COME FROM AWAY poster (replace)</text></svg>">
+          <div class="title">Come From Away</div>
+          <div class="meta">Creators: Irene Sankoff & David Hein • Broadway 2017</div>
+          <div class="summary">Based on true events after 9/11 — a moving ensemble piece about kindness, community and unexpected hospitality.</div>
+        </article>
+
+        <article class="card" data-key="moulin" onclick="openModal('moulin')">
+          <img class="poster" data-src="" alt="Moulin Rouge! The Musical poster" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23eeeeee'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia' font-size='18' fill='%23999'>MOULIN ROUGE poster (replace)</text></svg>">
+          <div class="title">Moulin Rouge! The Musical</div>
+          <div class="meta">Book: John Logan • Broadway 2019</div>
+          <div class="summary">A maximalist, pop-filled theatrical spectacle — a jukebox musical reimagining Baz Luhrmann's film for the stage.</div>
+        </article>
+
+        <article class="card" data-key="aint" onclick="openModal('aint')">
+          <img class="poster" data-src="" alt="Ain't Too Proud poster" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23eeeeee'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia' font-size='18' fill='%23999'>AIN'T TOO PROUD poster (replace)</text></svg>">
+          <div class="title">Ain't Too Proud</div>
+          <div class="meta">Book: Dominique Morisseau • Broadway 2019</div>
+          <div class="summary">The story of The Temptations told through high-energy choreography and a catalog of irresistible Motown hits.</div>
+        </article>
+
+        <article class="card" data-key="six" onclick="openModal('six')">
+          <img class="poster" data-src="" alt="SIX the Musical poster" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23eeeeee'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia' font-size='20' fill='%23999'>SIX poster (replace)</text></svg>">
+          <div class="title">SIX</div>
+          <div class="meta">Creators: Toby Marlow & Lucy Moss • Broadway 2021</div>
+          <div class="summary">A pop-concert-style retelling of the six wives of Henry VIII — smart, funny, and infectious in its modern pop energy.</div>
+        </article>
+
+        <article class="card" data-key="jagged" onclick="openModal('jagged')">
+          <img class="poster" data-src="" alt="Jagged Little Pill poster" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23eeeeee'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia' font-size='18' fill='%23999'>JAGGED LITTLE PILL poster (replace)</text></svg>">
+          <div class="title">Jagged Little Pill</div>
+          <div class="meta">Book: Diablo Cody • Broadway 2019</div>
+          <div class="summary">A contemporary jukebox musical inspired by Alanis Morissette's album — tackles family and social themes within a raw pop-rock framework.</div>
+        </article>
+
+        <article class="card" data-key="beetle" onclick="openModal('beetle')">
+          <img class="poster" data-src="" alt="Beetlejuice poster" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23eeeeee'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia' font-size='18' fill='%23999'>BEETLEJUICE poster (replace)</text></svg>">
+          <div class="title">Beetlejuice</div>
+          <div class="meta">Creators: Book by Scott Brown; music by Eddie Perfect • Broadway 2019</div>
+          <div class="summary">A playful, spooky musical adaptation of the cult film with bold visuals and tongue-in-cheek humor.</div>
+        </article>
+
+      </div>
+    </section>
+
+    <section style="margin-top:18px;">
+      <h3 style="font-family:var(--sans);">Top 10 musicals from the past decade</h3>
+      <p style="margin:6px 0 12px 0;color:#444;font-family:var(--sans);">(Subjective list — curated for impact, awards, and cultural conversation, 2015–2025)</p>
+      <div class="top10" id="topList">
+        <!-- Mini cards for top 10 -->
+        <div class="mini"><img data-src="" alt="Hamilton small" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='100%' height='100%' fill='%23ddd'/></svg>"><div><div class="name">Hamilton</div><div style="font-size:12px;color:#666">2015</div></div></div>
+        <div class="mini"><img data-src="" alt="Dear Evan Hansen small" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='100%' height='100%' fill='%23ddd'/></svg>"><div><div class="name">Dear Evan Hansen</div><div style="font-size:12px;color:#666">2016</div></div></div>
+        <div class="mini"><img data-src="" alt="Hadestown small" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='100%' height='100%' fill='%23ddd'/></svg>"><div><div class="name">Hadestown</div><div style="font-size:12px;color:#666">2019</div></div></div>
+        <div class="mini"><img data-src="" alt="The Band's Visit small" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='100%' height='100%' fill='%23ddd'/></svg>"><div><div class="name">The Band's Visit</div><div style="font-size:12px;color:#666">2017</div></div></div>
+        <div class="mini"><img data-src="" alt="Come From Away small" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='100%' height='100%' fill='%23ddd'/></svg>"><div><div class="name">Come From Away</div><div style="font-size:12px;color:#666">2017</div></div></div>
+        <div class="mini"><img data-src="" alt="Moulin Rouge small" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='100%' height='100%' fill='%23ddd'/></svg>"><div><div class="name">Moulin Rouge!</div><div style="font-size:12px;color:#666">2019</div></div></div>
+        <div class="mini"><img data-src="" alt="Ain't Too Proud small" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='100%' height='100%' fill='%23ddd'/></svg>"><div><div class="name">Ain't Too Proud</div><div style="font-size:12px;color:#666">2019</div></div></div>
+        <div class="mini"><img data-src="" alt="SIX small" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='100%' height='100%' fill='%23ddd'/></svg>"><div><div class="name">SIX</div><div style="font-size:12px;color:#666">2021 (Broadway)</div></div></div>
+        <div class="mini"><img data-src="" alt="Jagged Little Pill small" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='100%' height='100%' fill='%23ddd'/></svg>"><div><div class="name">Jagged Little Pill</div><div style="font-size:12px;color:#666">2019</div></div></div>
+        <div class="mini"><img data-src="" alt="Beetlejuice small" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='100%' height='100%' fill='%23ddd'/></svg>"><div><div class="name">Beetlejuice</div><div style="font-size:12px;color:#666">2019</div></div></div>
+      </div>
+      <footer>
+        <small>Images are placeholders — to include real show posters, replace the <code>data-src</code> attributes on each <code>&lt;img&gt;</code> with the image URL you want to use. If you'd like, I can fetch likely poster image URLs and update the page for you.</small>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Modal backdrop -->
+  <div class="modal-backdrop" id="backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close" onclick="closeModal()">✕</button>
+      <h2 id="modalTitle">Title</h2>
+      <p id="modalMeta" style="color:#666;margin-top:6px"></p>
+      <div id="modalBody" style="margin-top:12px;font-size:15px;line-height:1.6"></div>
+    </div>
+  </div>
+
+  <script>
+    const shows = {
+      'hamilton':{
+        title:'Hamilton', year:2015, meta:'Book/music/lyrics: Lin-Manuel Miranda',
+        body:`Hamilton is a sung-and-rapped-through musical that reimagines the life of Alexander Hamilton. It's known for blending hip-hop, R&B, pop and traditional show tunes into a dense, energetic score.`,
+      },
+      'deh':{title:'Dear Evan Hansen',year:2016,meta:'Music: Pasek & Paul', body:`Dear Evan Hansen follows a socially anxious teenager whose attempt to belong takes a heartbreaking turn. It launched a wide cultural conversation and won Best Musical awards.`},
+      'hadestown':{title:'Hadestown',year:2019,meta:'Music & lyrics: Ana\u00efs Mitchell',body:`Hadestown retells the Orpheus & Eurydice myth in an atmospheric, folk-and-jazz-inflected world. The production is praised for its storytelling, choreography and score.`},
+      'band':{title:"The Band's Visit",year:2017,meta:'Music: David Yazbek',body:`A small-scale, intimate musical about an Egyptian police band stranded in a small Israeli town. It's lauded for subtlety, warmth and quiet heartbreak.`},
+      'come':{title:'Come From Away',year:2017,meta:'Creators: Sankoff & Hein',body:`Come From Away dramatizes the community spirit that unfolded in a small Canadian town when planes were diverted there after 9/11.`},
+      'moulin':{title:'Moulin Rouge! The Musical',year:2019,meta:'Book: John Logan',body:`A pop-saturated theatrical adaptation of the film — bold visuals, high-energy staging and a mashed-up jukebox score.`},
+      'aint':{title:"Ain't Too Proud",year:2019,meta:'Book: Dominique Morisseau',body:`A biographical jukebox musical chronicling The Temptations, notable for choreography and soulful performances.`},
+      'six':{title:'SIX',year:2021,meta:'Creators: Toby Marlow & Lucy Moss',body:`SIX reimagines the six wives of Henry VIII as pop superstars in a dynamic concert-style show; it's witty and contemporary.`},
+      'jagged':{title:'Jagged Little Pill',year:2019,meta:'Book: Diablo Cody',body:`Inspired by Alanis Morissette's album, Jagged Little Pill uses a rock-tinged score to explore family, identity and trauma.`},
+      'beetle':{title:'Beetlejuice',year:2019,meta:'Book: Scott Brown',body:`A loud, comedic stage adaptation of the cult film — heavy on spectacle, bright choreography and irreverent humor.`}
+    };
+
+    function openModal(key){
+      const data = shows[key];
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalMeta').textContent = `${data.meta} • Broadway ${data.year}`;
+      document.getElementById('modalBody').textContent = data.body;
+      document.getElementById('backdrop').style.display = 'flex';
+      document.body.style.overflow='hidden';
+    }
+    function closeModal(){document.getElementById('backdrop').style.display='none';document.body.style.overflow='auto';}
+
+    // Lazy-load logic: swap data-src into src when in viewport
+    function lazyLoad(){
+      document.querySelectorAll('img[data-src]').forEach(img=>{
+        if(img.dataset.src && img.getBoundingClientRect().top < window.innerHeight + 200){
+          img.src = img.dataset.src; img.removeAttribute('data-src');
+        }
+      })
+    }
+    document.addEventListener('scroll', lazyLoad);
+    window.addEventListener('load', lazyLoad);
+
+    // keyboard accessibility for modal
+    document.addEventListener('keydown', e=>{if(e.key==='Escape') closeModal();});
+  </script>
+
+  <!--
+    Notes for you:
+    - To include real poster images, replace each <img data-src=""> with a direct image URL.
+    - If you'd like, tell me which 10 specific shows you want or say "fetch posters" and I can populate the data-src values with image links.
+    - This file is a single HTML page (all CSS included) and is intentionally small, friendly and Playbook-styled.
+  -->
+</body>
+</html>
+
+

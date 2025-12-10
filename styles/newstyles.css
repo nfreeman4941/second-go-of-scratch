@@ -1,0 +1,23 @@
+body{
+    background-color: lightblue;
+    font-family: Arial, Helvetica, sans-serif;
+}
+h1{
+    text-align: center;
+    color: black;
+    font-size: 72px;
+}
+h2{
+    text-align: center;
+    color: blue;
+    text-decoration: underline;
+}
+p{
+
+    color: black;
+}
+h3{
+    color: red;
+    font-family: 'Courier New', Courier, monospace;
+}
+
